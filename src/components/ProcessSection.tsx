@@ -307,7 +307,11 @@ export default function ProcessSection() {
                           key={item}
                           className="flex items-center gap-2.5 text-xs font-semibold text-white bg-[#2A3490] px-3.5 py-2.5 rounded-xl border border-white/10 shadow-xs hover:bg-[#1E2670] transition-colors"
                         >
+<<<<<<< HEAD
                           <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
+=======
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2A3490] shrink-0" />
+>>>>>>> 43a592e (refactor: replace svg logos with png and update site assets and components)
                           <span>{item}</span>
                         </div>
                       ))}
