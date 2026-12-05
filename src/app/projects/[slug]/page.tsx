@@ -53,237 +53,292 @@ export default async function ProjectDetailPage({ params }: Props) {
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <main className="min-h-screen bg-white text-[#171717] flex flex-col font-telegraf selection:bg-orange-500 selection:text-white">
+    <main className="min-h-screen bg-[#EEF1F7] text-[#111827] flex flex-col font-telegraf selection:bg-[#2A3490] selection:text-white">
       <Navbar />
 
-      {/* Project Showcase Section */}
-      <section className="pt-32 md:pt-40 pb-20 px-6 md:px-16 bg-white text-[#171717]">
-        <div className="max-w-6xl mx-auto">
+      {/* Top Case Study Section */}
+      <section
+        data-theme="light"
+        className="relative overflow-hidden pt-28 sm:pt-36 pb-16 md:pb-20 bg-[#EEF1F7] text-[#111827]"
+      >
+        {/* Subtle studio glow matching the light editorial palette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-[#2A3490]/[0.06] blur-3xl"
+        />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-10 lg:px-12">
           {/* Back Navigation */}
-          <div className="mb-6">
+          <div className="mb-8">
             <Link
               href="/projects"
-              className="group inline-flex items-center text-xs font-bold tracking-widest uppercase text-slate-500 hover:text-[#2A3490] transition-colors duration-200"
+              className="group inline-flex items-center text-[11px] font-mono font-bold tracking-[0.18em] uppercase text-[#64748B] hover:text-[#2A3490] transition-colors duration-200"
             >
-              <ArrowLeft className="w-4 h-4 mr-2 transition-transform duration-200 group-hover:-translate-x-1" />
+              <ArrowLeft className="w-3.5 h-3.5 mr-2 transition-transform duration-200 group-hover:-translate-x-1" />
               Back to Projects
             </Link>
           </div>
 
-          {/* Header Row: Title & Visit Live Button */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#171717]">
-              {project.title}
-            </h1>
+          {/* Header Split: Left Editorial Title & Meta / Right Framed Preview */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 border-b border-[#111827]/10">
+            <div className="lg:col-span-7">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#2A3490] block mb-3">
+                {project.tags.slice(0, 2).join(" · ")}
+                {project.year ? ` · ${project.year}` : ""}
+              </span>
 
-            {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase bg-[#2A3490] text-white hover:bg-orange-500 transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.02] shrink-0 w-fit"
-              >
-                Visit Live
-                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-              </a>
-            ) : null}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase leading-[0.98] text-[#111827] mb-5">
+                {project.title}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl mb-8">
+                {project.description}
+              </p>
+
+              {/* Metadata Strip: Client / Shipped / Access */}
+              <div className="flex flex-wrap items-start gap-x-10 gap-y-4 pt-2">
+                {project.client && (
+                  <div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#64748B] block mb-1">
+                      Client
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#111827]">
+                      {project.client}
+                    </span>
+                  </div>
+                )}
+
+                {project.year && (
+                  <div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#64748B] block mb-1">
+                      Shipped
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-[#111827]">
+                      {project.year}
+                    </span>
+                  </div>
+                )}
+
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#64748B] block mb-1">
+                    Access
+                  </span>
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#2A3490] hover:text-[#111827] transition-colors"
+                    >
+                      <span>{formatDisplayUrl(project.link)}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  ) : (
+                    <span className="text-xs sm:text-sm font-bold text-[#111827]">
+                      Private Platform
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Preview Frame */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-white p-2 sm:p-2.5 border border-[#111827]/10 shadow-sm">
+                <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#E8ECF4]">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Featured Image Card */}
-          <div className="relative w-full aspect-video sm:aspect-[16/10] md:aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-slate-50 mb-14 md:mb-16">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority
-              sizes="(max-width: 1280px) 100vw, 1200px"
-              className="w-full h-full object-contain"
-            />
-          </div>
-
-          {/* 2-Column Content Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Column: Overview, The Challenge, The Solution, Impact */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-10 sm:space-y-12">
+          {/* Main 2-Column Case Study Body */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-12 items-start">
+            {/* Left Narrative Column */}
+            <div className="lg:col-span-7 space-y-10">
               {/* Overview */}
               <div>
-                <h2 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-400 mb-3 sm:mb-4">
-                  OVERVIEW
+                <h2 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#64748B] mb-3">
+                  Overview
                 </h2>
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                   {project.fullDescription || project.description}
                 </p>
               </div>
 
-              {/* The Challenge */}
-              {project.theProblem && (
-                <div className="border-l-2 border-[#2A3490] pl-5 sm:pl-6 py-0.5">
-                  <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-900 mb-2 sm:mb-3">
-                    THE CHALLENGE
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {project.theProblem}
-                  </p>
+              {/* Challenge & Solution Side by Side */}
+              {(project.theProblem || project.whatWeDid) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {project.theProblem && (
+                    <div>
+                      <h3 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#2A3490] mb-2.5">
+                        The Challenge
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {project.theProblem}
+                      </p>
+                    </div>
+                  )}
+
+                  {project.whatWeDid && (
+                    <div>
+                      <h3 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#2A3490] mb-2.5">
+                        The Solution
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {project.whatWeDid}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* The Solution */}
-              {project.whatWeDid && (
-                <div className="border-l-2 border-[#2A3490] pl-5 sm:pl-6 py-0.5">
-                  <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-900 mb-2 sm:mb-3">
-                    THE SOLUTION
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {project.whatWeDid}
-                  </p>
-                </div>
-              )}
-
-              {/* Impact Card */}
+              {/* Impact Card with 3-Column Highlights */}
               {project.theResult && (
-                <div className="rounded-2xl p-6 sm:p-8 bg-slate-50 border border-slate-200/80 shadow-xs">
-                  <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-900 mb-2.5">
-                    IMPACT
+                <div className="rounded-2xl bg-white border border-[#111827]/10 p-6 sm:p-7 shadow-xs">
+                  <h3 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#64748B] mb-3">
+                    Impact
                   </h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                  <p className="text-sm sm:text-base text-[#111827] leading-relaxed font-medium">
                     {project.theResult}
                   </p>
+
+                  {project.highlights && project.highlights.length > 0 && (
+                    <div className="mt-6 pt-5 border-t border-[#111827]/10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                      {project.highlights.map((item) => (
+                        <div key={item.title}>
+                          <div
+                            className={`text-lg sm:text-xl font-extrabold tracking-tight ${
+                              item.accent ? "text-[#2A3490]" : "text-[#111827]"
+                            }`}
+                          >
+                            {item.title}
+                          </div>
+                          <p className="text-xs text-[#64748B] mt-0.5">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
 
-            {/* Right Column: Tech Stack, Links, Client, Shipped Cards */}
-            <div className="lg:col-span-5 xl:col-span-4 space-y-5">
+            {/* Right Sidebar: Tech Stack & Deliverables */}
+            <div className="lg:col-span-5 space-y-5">
               {/* Tech Stack Card */}
-              <div className="rounded-2xl p-6 sm:p-7 bg-slate-50 border border-slate-200/80 shadow-xs">
-                <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-500 mb-4">
-                  TECH STACK
+              <div className="rounded-2xl bg-white border border-[#111827]/10 p-6 shadow-xs">
+                <h3 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#64748B] mb-4">
+                  Tech Stack
                 </h3>
-                <div className="divide-y divide-slate-200/80">
-                  {project.technologies.map((tech) => (
+                <div className="divide-y divide-[#111827]/10">
+                  {(project.techStack ||
+                    project.technologies.map((tech) => ({
+                      name: tech,
+                      role: "STACK",
+                    }))
+                  ).map((item) => (
                     <div
-                      key={tech}
-                      className="py-3 first:pt-0 last:pb-0 flex items-center gap-3 text-sm sm:text-base font-semibold text-slate-800"
+                      key={item.name}
+                      className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
-                      <span>{tech}</span>
+                      <span className="text-xs sm:text-sm font-bold text-[#111827]">
+                        {item.name}
+                      </span>
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-[0.16em] text-[#2A3490]/80 shrink-0">
+                        {item.role}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Links Card */}
-              <div className="rounded-2xl p-6 sm:p-7 bg-slate-50 border border-slate-200/80 shadow-xs">
-                <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-500 mb-4">
-                  LINKS
-                </h3>
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-[#2A3490] hover:text-[#2A3490] transition-all shadow-xs"
-                  >
-                    <span className="font-mono text-xs sm:text-sm font-medium text-slate-700 group-hover:text-[#2A3490] truncate">
-                      {formatDisplayUrl(project.link)}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#2A3490] shrink-0 ml-2 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                ) : (
-                  <div className="px-4 py-3 rounded-xl bg-slate-100/60 border border-slate-200/60 text-xs font-medium text-slate-400">
-                    Internal / Private Platform
-                  </div>
-                )}
-              </div>
-
-              {/* Client Card */}
-              {project.client && (
-                <div className="rounded-2xl p-6 sm:p-7 bg-slate-50 border border-slate-200/80 shadow-xs">
-                  <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-500 mb-2">
-                    CLIENT
+              {/* Deliverables Card */}
+              {project.deliverables && (
+                <div className="rounded-2xl bg-white border border-[#111827]/10 p-6 shadow-xs">
+                  <h3 className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-[#64748B] mb-3">
+                    Deliverables
                   </h3>
-                  <div className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                    {project.client}
-                  </div>
-                </div>
-              )}
-
-              {/* Shipped Card */}
-              {project.year && (
-                <div className="rounded-2xl p-6 sm:p-7 bg-slate-50 border border-slate-200/80 shadow-xs">
-                  <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-slate-500 mb-2">
-                    SHIPPED
-                  </h3>
-                  <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    {project.year}
-                  </div>
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    {project.deliverables}
+                  </p>
                 </div>
               )}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-24 px-6 md:px-16 bg-[#EEF1F7] text-[#111827] border-t border-[#111827]/10">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
-          <div className="w-full md:w-2/3">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase mb-6 leading-tight text-[#111827]">
-              Have a similar <span className="text-[#2A3490]">problem?</span>
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl text-[#111827]/75 max-w-2xl">
-              Tell us how your team works today. We will tell you honestly what is worth building — and what is not.
-            </p>
-          </div>
-          <div className="w-full md:w-1/3 flex md:justify-end">
+          {/* Inline Rounded CTA Card */}
+          <div className="mt-14 rounded-2xl bg-white border border-[#111827]/10 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#111827] mb-1.5">
+                Have a similar <span className="text-[#2A3490]">problem?</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#64748B]">
+                Tell us how your team works today. We will tell you honestly what is worth building — and what is not.
+              </p>
+            </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center px-8 py-4 bg-transparent border border-[#111827]/30 text-[#111827] rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-[#111827] hover:text-white transition-all duration-300 shadow-md whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#2A3490] hover:bg-[#1E2670] text-white text-xs font-bold uppercase tracking-widest transition-colors duration-200 shadow-sm shrink-0 w-fit"
             >
-              Start a Project
-              <ArrowUpRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Next Project Section */}
-      <section className="py-16 px-6 md:px-16 bg-[#EEF1F7] text-[#111827] overflow-hidden border-t border-[#111827]/10">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10 lg:gap-16">
-          {/* Left Content */}
-          <div className="w-full md:w-1/2 flex flex-col justify-center">
-            <span className="text-xs font-bold tracking-[0.2em] text-[#2A3490] uppercase mb-3">
-              Next Project
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold uppercase text-[#111827] leading-[1.1] mb-4">
-              {nextProject.title}
-            </h2>
-            <div className="text-xs font-bold tracking-[0.1em] text-[#111827]/60 uppercase mb-8">
-              {nextProject.tags.join(" • ")}
+      {/* Next Project Strip */}
+      <section
+        data-theme="light"
+        className="py-12 sm:py-16 bg-[#EEF1F7] text-[#111827] border-t border-[#111827]/10"
+      >
+        <div className="max-w-6xl mx-auto px-6 md:px-10 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+            {/* Left Info */}
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <span className="text-[10px] font-mono font-bold tracking-[0.18em] text-[#2A3490] uppercase mb-2">
+                Next Project
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-[#111827] leading-[1.08] mb-2.5">
+                {nextProject.title}
+              </h2>
+              <div className="text-[10px] font-mono font-semibold tracking-[0.14em] text-[#64748B] uppercase mb-6">
+                {nextProject.tags.join(" · ")}
+              </div>
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] hover:text-[#2A3490] transition-colors uppercase tracking-widest border-b border-[#111827] hover:border-[#2A3490] pb-1 w-fit"
+              >
+                <span>View Project</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             </div>
-            <Link
-              href={`/projects/${nextProject.slug}`}
-              className="inline-flex items-center text-xs sm:text-sm font-bold text-[#111827] hover:text-[#2A3490] transition-colors uppercase tracking-widest border-b-2 border-[#111827] hover:border-[#2A3490] pb-1 w-fit group"
-            >
-              View Project
-              <ArrowUpRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
 
-          {/* Right Image */}
-          <div className="w-full md:w-1/2">
-            <div className="border-[6px] border-white bg-white rounded-2xl overflow-hidden shadow-md">
-              <div className="aspect-video w-full relative group overflow-hidden bg-white rounded-xl">
-                <Link href={`/projects/${nextProject.slug}`} className="block w-full h-full relative">
+            {/* Right Framed Thumbnail */}
+            <div className="lg:col-span-5">
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="group block rounded-2xl bg-white p-2 border border-[#111827]/10 shadow-sm hover:shadow-md hover:border-[#2A3490]/25 transition-all"
+              >
+                <div className="aspect-video w-full relative overflow-hidden rounded-xl bg-[#E8ECF4]">
                   <Image
                     src={nextProject.image}
                     alt={nextProject.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                </Link>
-              </div>
+                </div>
+              </Link>
             </div>
           </div>
         </div>

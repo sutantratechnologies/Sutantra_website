@@ -17,8 +17,7 @@ export default function Footer() {
   const logoSrc = "/logo_light.png";
 
   return (
-    <div className="bg-[#EEF1F7] px-3 sm:px-5 md:px-6 pt-4 pb-3 sm:pb-5">
-      <footer className="relative overflow-hidden bg-[#2A3490] text-white rounded-[2rem] sm:rounded-[2.5rem] md:rounded-[3rem] py-14 md:py-16 font-sans">
+    <footer className="relative overflow-hidden bg-[#2A3490] text-white py-14 md:py-16 font-sans">
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 lg:px-12">
           {/* Top Section */}
@@ -129,9 +128,8 @@ export default function Footer() {
                 <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white scale-x-0 origin-right transition-transform duration-300 ease-out group-hover:scale-x-100 group-hover:origin-left" />
               </Link>
             </div>
-          </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }

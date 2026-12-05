@@ -125,7 +125,7 @@ export default function FeaturedProjects() {
                       alt={activeProject.title}
                       fill
                       sizes="(min-width: 1024px) 55vw, 100vw"
-                      className="object-cover object-top"
+                      className="object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1A2266] via-transparent to-transparent" />
                   </motion.div>

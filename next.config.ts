@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/projects",
         permanent: true,
       },
+      {
+        source: "/projects/who-knows-the-words",
+        destination: "/projects/wordspy",
+        permanent: true,
+      },
     ];
   },
 };

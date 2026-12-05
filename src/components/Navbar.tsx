@@ -3,9 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -89,13 +91,20 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  // Close menu on Escape key
+  // Close menu on Escape key or when resizing to desktop
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setIsOpen(false);
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   const navItems = [
@@ -168,13 +177,50 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Right Controls: Contact Us + Hamburger Menu (Available on all screens) */}
+          {/* Desktop Navigation Links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-7 lg:gap-9"
+          >
+            {navItems.map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`group relative py-1 text-xs font-bold uppercase tracking-widest transition-colors duration-200 ${
+                    isDarkHeader
+                      ? isActive
+                        ? "text-white"
+                        : "text-white/75 hover:text-white"
+                      : isActive
+                        ? "text-[#2A3490]"
+                        : "text-[#111827]/75 hover:text-[#2A3490]"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 -bottom-0.5 h-[2px] w-full origin-left transition-transform duration-300 ease-out ${
+                      isDarkHeader ? "bg-white" : "bg-[#2A3490]"
+                    } ${
+                      isActive
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Controls: Contact Us (Desktop) + Hamburger Menu (Mobile Only) */}
           <div className="flex items-center gap-3 sm:gap-4 relative z-50">
-            {/* Quick Contact Link */}
+            {/* Desktop Contact CTA */}
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+              className={`hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                 isDarkHeader
                   ? "bg-white text-[#2A3490] hover:bg-[#111827] hover:text-white"
                   : "bg-[#2A3490] text-white hover:bg-[#111827]"
@@ -183,10 +229,10 @@ export default function Navbar() {
               Contact Us
             </Link>
 
-            {/* Menu Toggle Button (Visible on both mobile & desktop) */}
+            {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`group flex items-center gap-2.5 px-3.5 py-2 rounded-full border transition-all duration-300 focus:outline-hidden ${
+              className={`md:hidden group flex items-center gap-2.5 px-3.5 py-2 rounded-full border transition-all duration-300 focus:outline-hidden ${
                 isDarkHeader
                   ? "border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
                   : "border-black/20 bg-black/5 text-[#171717] hover:border-black/40 hover:bg-black/10"
@@ -194,7 +240,7 @@ export default function Navbar() {
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}
             >
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest pl-1">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest pl-1">
                 {isOpen ? "CLOSE" : "MENU"}
               </span>
 
@@ -216,78 +262,89 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* FULL SCREEN MENU DRAWER (Matches the site-wide #EEF1F7 palette) */}
+      {/* MOBILE FULL SCREEN MENU DRAWER (Matches the site-wide #EEF1F7 palette) */}
       <div
         aria-hidden={!isOpen}
-        className={`fixed inset-0 z-40 h-dvh w-full bg-[#EEF1F7] text-[#111827] flex flex-col justify-between transition-transform duration-500 ease-in-out ${
+        className={`md:hidden fixed inset-0 z-40 h-dvh w-full bg-[#EEF1F7] text-[#111827] flex flex-col justify-between transition-transform duration-500 ease-in-out ${
           isOpen ? "translate-y-0" : "-translate-y-full pointer-events-none"
         }`}
       >
         {/* Subtle background ambient lighting */}
-        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-[#2A3490]/5 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#2A3490]/5 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-[#2A3490]/5 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-[#2A3490]/5 blur-3xl pointer-events-none" />
 
         {/* Content Container */}
-        <div className="relative z-10 flex-1 overflow-y-auto no-scrollbar [&::-webkit-scrollbar]:hidden max-w-7xl mx-auto w-full px-6 md:px-10 lg:px-12 pt-28 sm:pt-32 pb-8 flex flex-col justify-between">
+        <div className="relative z-10 flex-1 overflow-y-auto no-scrollbar [&::-webkit-scrollbar]:hidden max-w-7xl mx-auto w-full px-6 pt-24 pb-8 flex flex-col justify-between gap-8">
           
-          {/* Main Grid: Primary Links (Left) + Sub Services & Details (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 my-auto items-center">
+          {/* Navigation Links + Project Inquiry */}
+          <div className="flex flex-col gap-8 my-auto">
             
-            {/* Left Column: Big Bold Primary Links */}
-            <div className="lg:col-span-7 flex flex-col space-y-3 sm:space-y-4">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#2A3490] mb-2 block">
+            {/* Primary Links */}
+            <div className="flex flex-col space-y-2.5">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#2A3490] mb-1 block">
                 {"// Navigation"}
               </span>
 
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  tabIndex={isOpen ? 0 : -1}
-                  className="group flex items-baseline gap-4 sm:gap-6 py-1 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-[#111827] hover:text-[#2A3490] transition-colors w-fit"
-                >
-                  <span className="text-sm sm:text-base md:text-lg font-mono font-bold text-[#2A3490] group-hover:text-[#111827] transition-colors">
-                    {item.number}
-                  </span>
-                  <span className="relative">
-                    {item.label}
-                    <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-[#2A3490] scale-x-0 origin-right transition-transform duration-300 ease-out group-hover:scale-x-100 group-hover:origin-left" />
-                  </span>
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const isActive =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    tabIndex={isOpen ? 0 : -1}
+                    className={`group flex items-baseline gap-4 py-1 text-3xl sm:text-4xl font-black uppercase tracking-tight transition-colors w-fit ${
+                      isActive
+                        ? "text-[#2A3490]"
+                        : "text-[#111827] hover:text-[#2A3490]"
+                    }`}
+                  >
+                    <span className="text-sm font-mono font-bold text-[#2A3490] group-hover:text-[#111827] transition-colors">
+                      {item.number}
+                    </span>
+                    <span className="relative">
+                      {item.label}
+                      <span
+                        className={`absolute left-0 -bottom-1 w-full h-[3px] bg-[#2A3490] origin-left transition-transform duration-300 ease-out ${
+                          isActive
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
 
-            {/* Right Column: Project Inquiry */}
-            <div className="lg:col-span-5 flex flex-col justify-center lg:border-l lg:border-[#2A3490]/15 lg:pl-12">
-              {/* Direct Project Inquiry Box */}
-              <div className="p-6 sm:p-8 rounded-3xl border border-[#2A3490]/15 bg-white shadow-sm max-w-md">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2A3490] block mb-2">
-                  Have a Project in Mind?
-                </span>
-                <h4 className="text-lg sm:text-xl font-bold text-[#111827] mb-2">
-                  Let’s build something remarkable together.
-                </h4>
-                <p className="text-xs sm:text-sm text-[#111827]/70 leading-relaxed mb-6">
-                  We build custom web platforms, mobile apps, and enterprise management software tailored to your goals.
-                </p>
-                <Link
-                  href="/contact"
-                  onClick={() => setIsOpen(false)}
-                  tabIndex={isOpen ? 0 : -1}
-                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#2A3490] hover:bg-[#111827] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-[#2A3490]/20"
-                >
-                  <span>Start Your Project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+            {/* Project Inquiry Box */}
+            <div className="p-5 sm:p-6 rounded-3xl border border-[#2A3490]/15 bg-white shadow-sm">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2A3490] block mb-1.5">
+                Have a Project in Mind?
+              </span>
+              <h4 className="text-base sm:text-lg font-bold text-[#111827] mb-1.5">
+                Let’s build something remarkable together.
+              </h4>
+              <p className="text-xs text-[#111827]/70 leading-relaxed mb-4">
+                We build custom web platforms, mobile apps, and enterprise management software tailored to your goals.
+              </p>
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                tabIndex={isOpen ? 0 : -1}
+                className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#2A3490] hover:bg-[#111827] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-[#2A3490]/20"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
           </div>
 
           {/* Footer Contact Info Strip */}
-          <div className="pt-6 sm:pt-8 border-t border-[#2A3490]/15 mt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+          <div className="pt-5 border-t border-[#2A3490]/15 flex flex-col gap-3 text-xs">
+            <div className="flex flex-wrap items-center gap-5">
               <a
                 href="tel:+9779867139612"
                 tabIndex={isOpen ? 0 : -1}
@@ -306,7 +363,7 @@ export default function Navbar() {
                 <span>info@sutantratechnology.com</span>
               </a>
 
-              <span className="hidden sm:flex items-center gap-2 text-[#111827]/60">
+              <span className="flex items-center gap-2 text-[#111827]/60">
                 <MapPin className="w-3.5 h-3.5 text-[#2A3490]" />
                 <span>Butwal, Lumbini Province, Nepal</span>
               </span>

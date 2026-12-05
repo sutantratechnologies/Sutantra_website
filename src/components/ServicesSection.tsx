@@ -87,40 +87,69 @@ export default function ServicesSection() {
               <Link
                 key={service.id}
                 href={service.href}
-                className="group relative flex flex-col justify-between rounded-3xl bg-[#2A3490] text-white border border-white/10 p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-2xl hover:shadow-[#2A3490]/30"
+                className="group relative overflow-hidden flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#E6EAF3] via-[#EEF1F7] to-[#DDE3F0] text-[#111827] border border-[#111827]/10 ring-1 ring-inset ring-white/50 p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1 hover:border-[#2A3490]/35 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.10)] hover:shadow-[0_20px_48px_-14px_rgba(42,52,144,0.18)]"
               >
-                <div>
+                {/* Internal Architectural Design Layers */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#2A3490]/[0.07] blur-2xl transition-colors duration-500 group-hover:bg-[#2A3490]/[0.12]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(42, 52, 144, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(42, 52, 144, 0.06) 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
+                    maskImage:
+                      "radial-gradient(circle at 90% 10%, black 0%, transparent 62%)",
+                    WebkitMaskImage:
+                      "radial-gradient(circle at 90% 10%, black 0%, transparent 62%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -right-14 w-44 h-44 rounded-full border border-[#2A3490]/[0.07] transition-transform duration-500 group-hover:scale-110"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-5 right-20 text-6xl sm:text-7xl font-black font-mono tracking-tighter text-[#2A3490]/[0.05] group-hover:text-[#2A3490]/[0.09] transition-colors select-none"
+                >
+                  {service.id}
+                </span>
+
+                <div className="relative z-10">
                   {/* Card Top Bar */}
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white group-hover:text-[#2A3490]">
+                      <div className="w-12 h-12 rounded-2xl bg-[#2A3490] text-white flex items-center justify-center shadow-sm shadow-[#2A3490]/25 transition-transform duration-300 group-hover:scale-105">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-white/70 group-hover:text-white transition-colors">
+                      <span className="text-xs font-mono font-bold text-[#2A3490]/75 group-hover:text-[#2A3490] transition-colors">
                         {service.id}
                       </span>
                     </div>
 
-                    <div className="w-10 h-10 rounded-full border border-white/20 text-white flex items-center justify-center transition-all duration-300 group-hover:bg-white group-hover:text-[#2A3490] group-hover:border-white">
+                    <div className="w-10 h-10 rounded-full border border-[#2A3490]/20 bg-[#EEF1F7] text-[#2A3490] flex items-center justify-center transition-all duration-300 group-hover:bg-[#2A3490] group-hover:text-white group-hover:border-[#2A3490]">
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="mt-8 mb-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors">
+                  <h3 className="mt-8 mb-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] group-hover:text-[#2A3490] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-8">
+                  <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-8">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Tags Footer */}
-                <div className="pt-6 border-t border-white/15 flex flex-wrap gap-2">
+                <div className="relative z-10 pt-6 border-t border-[#2A3490]/10 flex flex-wrap gap-2">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-[10px] font-bold tracking-widest uppercase text-white/90 transition-colors group-hover:bg-white/20"
+                      className="px-3.5 py-1.5 rounded-full bg-[#EEF1F7]/90 border border-[#2A3490]/15 text-[10px] font-bold tracking-widest uppercase text-[#2A3490] transition-colors group-hover:bg-[#E2E7F3] group-hover:border-[#2A3490]/30"
                     >
                       {tag}
                     </span>
