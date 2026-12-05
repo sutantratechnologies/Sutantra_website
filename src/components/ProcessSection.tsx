@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, ArrowUpRight } from "lucide-react";
+import hero01 from "../../public/hero_01.png";
 
 interface PhaseData {
   id: string;
@@ -143,102 +145,68 @@ export default function ProcessSection() {
         {/* 2-COLUMN SPLIT SCREEN (Left Sticky Diagram + Right Editorial Narrative) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* LEFT COLUMN: Sticky Phase Roadmap & Live Progress (Hidden on small screens, desktop-only) */}
-          <div className="hidden lg:block lg:col-span-5 sticky top-24 lg:top-28 z-20">
-            <div className="rounded-3xl border border-white/10 bg-[#2A3490] text-white p-5 sm:p-6 shadow-xl relative overflow-hidden">
-              {/* Top Progress Header */}
-              <div className="flex items-center justify-between gap-4 pb-3">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-white/75 block">
-                    Delivery Roadmap
-                  </span>
-                  <span className="text-xs font-bold text-white mt-0.5 block">
-                    Phase 0{activePhase + 1} of 0{PHASES.length}
-                  </span>
-                </div>
-                <span className="rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-mono font-bold text-white">
+          {/* LEFT COLUMN: Vertical Sticky Architectural Visual (hero_01.png) */}
+          <div className="w-full lg:col-span-5 lg:sticky lg:top-28 z-20">
+            <div className="relative rounded-3xl border border-[#2A3490]/15 bg-[#ECEFF8] shadow-xl overflow-hidden aspect-[4/5] flex items-center justify-center">
+              {/* Top Minimal Eyebrow Pill */}
+              <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#2A3490]/15 bg-white/85 backdrop-blur-md px-3.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#2A3490] shadow-2xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2A3490]" />
+                  Delivery Roadmap
+                </span>
+                <span className="rounded-full border border-[#2A3490]/15 bg-white/85 backdrop-blur-md px-3 py-1.5 text-[10px] font-mono font-bold text-[#2A3490] shadow-2xs">
                   {Math.round(((activePhase + 1) / PHASES.length) * 100)}%
                 </span>
               </div>
 
-              {/* Smooth Progress Bar */}
-              <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mb-4">
-                <div
-                  className="h-full rounded-full bg-white transition-all duration-500 ease-out"
-                  style={{ width: `${((activePhase + 1) / PHASES.length) * 100}%` }}
-                />
-              </div>
+              {/* Vertically Framed Architectural 3D Image */}
+              <Image
+                src={hero01}
+                alt="Modular software engineering architecture"
+                className="w-[195%] max-w-none h-auto object-contain select-none pointer-events-none"
+              />
 
-              {/* Connected Vertical Phase Stepper */}
-              <div className="relative pl-5 space-y-1.5 before:content-[''] before:absolute before:left-[7px] before:top-4 before:bottom-4 before:w-[1.5px] before:bg-white/20">
-                {PHASES.map((phase, idx) => {
-                  const isActive = idx === activePhase;
-                  const isCompleted = idx < activePhase;
-                  return (
-                    <button
-                      key={phase.id}
-                      type="button"
-                      onClick={() => scrollToPhase(idx)}
-                      className={`relative w-full text-left px-3 py-2.5 rounded-xl border transition-all duration-200 cursor-pointer group ${
-                        isActive
-                          ? "bg-white border-white text-[#2A3490] shadow-md"
-                          : "bg-white/5 border-transparent hover:bg-white/10 text-white"
-                      }`}
-                    >
-                      {/* Stepper Node on Vertical Rail */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -left-[21px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 transition-colors ${
+              {/* Compact Interactive Phase Progress Overlay */}
+              <div className="absolute bottom-4 inset-x-4 z-20 rounded-2xl border border-[#2A3490]/15 bg-white/90 backdrop-blur-md p-4 shadow-md">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2A3490]">
+                    Phase 0{activePhase + 1} of 0{PHASES.length}
+                  </span>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[#2A3490] hover:text-[#111827] transition-colors"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </Link>
+                </div>
+
+                <p className="text-xs sm:text-sm font-bold text-[#111827] truncate mb-3">
+                  {PHASES[activePhase].title}
+                </p>
+
+                {/* Clickable Step Indicators */}
+                <div className="grid grid-cols-6 gap-1.5">
+                  {PHASES.map((phase, idx) => {
+                    const isActive = idx === activePhase;
+                    const isCompleted = idx < activePhase;
+                    return (
+                      <button
+                        key={phase.id}
+                        type="button"
+                        onClick={() => scrollToPhase(idx)}
+                        aria-label={`Jump to Phase ${phase.id}: ${phase.title}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                           isActive
-                            ? "bg-white border-[#2A3490] ring-2 ring-white"
+                            ? "bg-[#2A3490]"
                             : isCompleted
-                            ? "bg-white border-white"
-                            : "bg-[#2A3490] border-white/40 group-hover:border-white"
+                            ? "bg-[#2A3490]/45 hover:bg-[#2A3490]/75"
+                            : "bg-[#2A3490]/15 hover:bg-[#2A3490]/40"
                         }`}
                       />
-
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            className={`text-[11px] font-mono font-bold shrink-0 ${
-                              isActive ? "text-[#2A3490]" : "text-white/60"
-                            }`}
-                          >
-                            {phase.id}
-                          </span>
-                          <span className={`text-xs font-bold truncate ${isActive ? "text-[#2A3490]" : "text-white"}`}>
-                            {phase.title}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-[9px] font-mono uppercase tracking-wider shrink-0 ${
-                            isActive ? "text-[#2A3490] font-bold" : isCompleted ? "text-white/70" : "text-white/45"
-                          }`}
-                        >
-                          {isActive ? "Active" : isCompleted ? "Done" : "Next"}
-                        </span>
-                      </div>
-
-                      {isActive && (
-                        <p className="mt-1.5 pt-1.5 border-t border-[#2A3490]/15 text-[10px] font-mono text-[#2A3490]/80 truncate">
-                          {phase.teamInvolved}
-                        </p>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Bottom Footer Strip */}
-              <div className="pt-3.5 mt-3.5 border-t border-white/15 flex items-center justify-between text-[11px] font-mono">
-                <span className="text-white/60">100% In-House Team</span>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 font-bold text-white hover:text-orange-400 transition-colors"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
