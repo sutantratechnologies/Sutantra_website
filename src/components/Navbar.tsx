@@ -10,23 +10,14 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     let ticking = false;
-    let lastScrollY = window.scrollY;
 
     const checkTheme = () => {
       const currentScrollY = window.scrollY;
-
-      if (currentScrollY <= 20) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY + 6) {
-        setIsVisible(false);
-      } else if (currentScrollY < lastScrollY - 6) {
-        setIsVisible(true);
-      }
-      lastScrollY = currentScrollY;
+      setIsScrolled(currentScrollY > 24);
 
       const sections = document.querySelectorAll("section, footer");
       let currentSection: Element | null = null;
@@ -147,16 +138,21 @@ export default function Navbar() {
 
   // Active header theme: when menu is open it sits over #EEF1F7 (light), otherwise follows scrolled section
   const isDarkHeader = isOpen ? false : isDarkTheme;
-  const showHeader = isVisible || isOpen;
 
   return (
     <>
-      {/* HEADER BAR (Transparent with backdrop blur; hides on scroll down, reveals on scroll up) */}
+      {/* HEADER BAR (Always visible, full-width transparent/frosted sticky bar) */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-out ${
-          isOpen ? "bg-transparent" : "backdrop-blur-md bg-transparent"
-        } ${
-          showHeader ? "translate-y-0" : "-translate-y-full pointer-events-none"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+          isOpen
+            ? "bg-transparent"
+            : isScrolled
+              ? `backdrop-blur-md border-b ${
+                  isDarkHeader
+                    ? "bg-[#1A2266]/80 border-white/15"
+                    : "bg-[#EEF1F7]/85 border-slate-200"
+                }`
+              : "backdrop-blur-md bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4 md:px-10 lg:px-12">
@@ -235,7 +231,7 @@ export default function Navbar() {
               className={`md:hidden group flex items-center gap-2.5 px-3.5 py-2 rounded-full border transition-all duration-300 focus:outline-hidden ${
                 isDarkHeader
                   ? "border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
-                  : "border-black/20 bg-black/5 text-[#171717] hover:border-black/40 hover:bg-black/10"
+                  : "border-slate-300 bg-white/70 text-[#171717] hover:border-slate-400 hover:bg-white"
               }`}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}

@@ -145,8 +145,8 @@ export default function ProcessSection() {
         {/* 2-COLUMN SPLIT SCREEN (Left Sticky Diagram + Right Editorial Narrative) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* LEFT COLUMN: Vertical Sticky Architectural Visual (hero_01.png) */}
-          <div className="w-full lg:col-span-5 lg:sticky lg:top-28 z-20">
+          {/* LEFT COLUMN: Vertical Sticky Architectural Visual (hero_01.png - desktop only) */}
+          <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28 z-20">
             <div className="relative rounded-3xl border border-[#2A3490]/15 bg-[#ECEFF8] shadow-xl overflow-hidden aspect-[4/5] flex items-center justify-center">
               {/* Top Minimal Eyebrow Pill */}
               <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
